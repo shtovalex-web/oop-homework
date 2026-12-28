@@ -19,9 +19,26 @@ print(lecturer.courses_attached)     # []
 print(reviewer.courses_attached)     # []
 ```
 
+## Задание № 2. Атрибуты и взаимодействие классов
+
+- Оценки студентам за домашние задания выставляет только `Reviewer.rate_hw`.
+- У `Lecturer` есть словарь `grades`: ключ — курс, значение — список оценок.
+- Студент выставляет оценку лектору методом `rate_lecture`.
+- Оценка сохраняется, только если лектор закреплён за курсом и студент записан на этот курс. Иначе метод возвращает `Ошибка`.
+
+Проверка:
+
+```python
+print(student.rate_lecture(lecturer, 'Python', 7))  # None
+print(student.rate_lecture(lecturer, 'Java', 8))    # Ошибка
+print(student.rate_lecture(lecturer, 'C++', 8))     # Ошибка
+print(student.rate_lecture(reviewer, 'Python', 6))  # Ошибка
+print(lecturer.grades)                              # {'Python': [7]}
+```
+
 Запуск:
 
 ```bash
 python main.py
-python -m unittest tests.test_inheritance -v
+python -m unittest discover -s tests -v
 ```
