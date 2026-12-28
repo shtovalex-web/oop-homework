@@ -12,6 +12,28 @@ def average_grade(grades):
     return sum(all_grades) / len(all_grades)
 
 
+def average_hw_grade(students, course):
+    # Средняя оценка за домашние задания всех студентов по одному курсу
+    course_grades = []
+    for student in students:
+        if course in student.grades:
+            course_grades += student.grades[course]
+    if not course_grades:
+        return 0
+    return sum(course_grades) / len(course_grades)
+
+
+def average_lecture_grade(lecturers, course):
+    # Средняя оценка за лекции всех лекторов по одному курсу
+    course_grades = []
+    for lecturer in lecturers:
+        if course in lecturer.grades:
+            course_grades += lecturer.grades[course]
+    if not course_grades:
+        return 0
+    return sum(course_grades) / len(course_grades)
+
+
 class Student:
     """Студент: имя, фамилия, пол, курсы и оценки за домашние задания."""
 
@@ -185,3 +207,46 @@ print(some_lecturer)
 print(some_student)
 print(some_lecturer > Lecturer('Пётр', 'Петров'))
 print(some_student > Student('Ольга', 'Алёхина', 'Ж'))
+
+# Задание № 4. Полевые испытания
+student_1 = Student('Ruoy', 'Eman', 'М')
+student_2 = Student('Ольга', 'Алёхина', 'Ж')
+lecturer_1 = Lecturer('Иван', 'Иванов')
+lecturer_2 = Lecturer('Анна', 'Смирнова')
+reviewer_1 = Reviewer('Пётр', 'Петров')
+reviewer_2 = Reviewer('Мария', 'Кузнецова')
+mentor_1 = Mentor('Сергей', 'Сергеев')
+mentor_2 = Mentor('Елена', 'Орлова')
+
+student_1.courses_in_progress += ['Python', 'Git']
+student_2.courses_in_progress += ['Python', 'Git']
+student_1.add_courses('Введение в программирование')
+student_2.add_courses('Введение в программирование')
+
+lecturer_1.courses_attached += ['Python', 'Git']
+lecturer_2.courses_attached += ['Python', 'Git']
+reviewer_1.courses_attached += ['Python', 'Git']
+reviewer_2.courses_attached += ['Python', 'Git']
+
+reviewer_1.rate_hw(student_1, 'Python', 10)
+reviewer_1.rate_hw(student_1, 'Python', 8)
+reviewer_2.rate_hw(student_2, 'Python', 9)
+reviewer_2.rate_hw(student_2, 'Git', 7)
+
+student_1.rate_lecture(lecturer_1, 'Python', 10)
+student_1.rate_lecture(lecturer_1, 'Git', 8)
+student_2.rate_lecture(lecturer_2, 'Python', 9)
+student_2.rate_lecture(lecturer_2, 'Git', 7)
+
+print(student_1)
+print(student_2)
+print(lecturer_1)
+print(lecturer_2)
+print(reviewer_1)
+print(reviewer_2)
+print(mentor_1)
+print(mentor_2)
+print(student_1 > student_2)
+print(lecturer_1 > lecturer_2)
+print(average_hw_grade([student_1, student_2], 'Python'))
+print(average_lecture_grade([lecturer_1, lecturer_2], 'Python'))
